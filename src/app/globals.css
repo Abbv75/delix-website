@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0B1121;
+  --foreground: #F8FAFC;
+  --canopy-top: #061538;
+  --canopy-bottom: #0A2459;
+  --card: #1A233B;
+  --surface: #131B30;
+  --surface-alt: #10172A;
+  --border-subtle: #2B3759;
+  --delix-blue: #0F6BE9;
+  --delix-royal: #084BAD;
+  --delix-orange: #FF7A00;
+  --delix-orange-light: #FF8C24;
+  --delix-emerald: #34D399;
+  --font-sans: "Plus Jakarta Sans", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: "Space Grotesk", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.section-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .section-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.glass-panel {
+  background: linear-gradient(145deg, rgba(26, 35, 59, 0.85), rgba(19, 27, 48, 0.72));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(56, 189, 248, 0.14);
+}
+
+.glass-panel-orange {
+  background: linear-gradient(145deg, rgba(26, 35, 59, 0.88), rgba(19, 27, 48, 0.78));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 122, 0, 0.25);
+}
+
+.delix-canopy-bg {
+  background: radial-gradient(circle at 20% 0%, rgba(15, 107, 233, 0.28), transparent 45%),
+              radial-gradient(circle at 85% 15%, rgba(255, 122, 0, 0.16), transparent 40%),
+              linear-gradient(180deg, #061538 0%, #0A2459 38%, #0B1121 100%);
 }

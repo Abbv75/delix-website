@@ -1,0 +1,19 @@
+services:
+  website:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: delix_website
+    restart: unless-stopped
+    networks:
+      - proxy_net
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.delix-website.rule=Host(`delix.chauffy-mali.com`)"
+      - "traefik.http.routers.delix-website.entrypoints=websecure"
+      - "traefik.http.routers.delix-website.tls.certresolver=letsencrypt"
+      - "traefik.http.services.delix-website.loadbalancer.server.port=3000"
+
+networks:
+  proxy_net:
+    external: true
