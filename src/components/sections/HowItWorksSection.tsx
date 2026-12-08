@@ -1,59 +1,82 @@
-import { Compass, Calculator, Radio, Wallet } from "lucide-react";
+"use client";
 
-const STEPS = [
-  {
-    icon: Compass,
-    title: "Choisissez le service",
-    description:
-      "Moto Taxi, Restaurant, Super Marché, Colis, Pharmacie ou Boutique directement depuis l'accueil.",
-    accent: "text-[#084BAD]",
-  },
-  {
-    icon: Calculator,
-    title: "Prix garanti en FCFA",
-    description:
-      "Consultez le tarif exact, le délai estimé et les frais de livraison avant toute validation.",
-    accent: "text-[#FF6B00]",
-  },
-  {
-    icon: Radio,
-    title: "Suivez en temps réel",
-    description:
-      "Suivez la préparation de votre commande ou l'approche du conducteur en direct sur la carte.",
-    accent: "text-[#084BAD]",
-  },
-  {
-    icon: Wallet,
-    title: "Payez simplement",
-    description:
-      "Réglez en espèces à la livraison ou via votre portefeuille Delix avec reçu instantané.",
-    accent: "text-[#084BAD]",
-  },
-];
+import { Compass, Calculator, Radio, Wallet } from "lucide-react";
+import { SpotlightCard } from "@/components/reactbits/SpotlightCard";
 
 export function HowItWorksSection() {
   return (
     <section className="py-24 bg-white">
       <div className="section-container">
-        <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#071A3C] max-w-xl mb-14 text-balance">
+        <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#071A3C] max-w-xl mb-12 text-balance">
           De la demande à la livraison, sans friction.
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 border-t border-[#D0DFF5] pt-10">
-          {STEPS.map((step) => {
-            const Icon = step.icon;
-            return (
-              <div key={step.title} className="space-y-4">
-                <Icon className={`w-6 h-6 ${step.accent}`} />
-                <h3 className="font-heading text-lg font-extrabold text-[#071A3C]">
-                  {step.title}
-                </h3>
-                <p className="text-sm text-[#35507D] leading-relaxed">
-                  {step.description}
-                </p>
-              </div>
-            );
-          })}
+        {/* Asymmetric Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+          {/* Tile 1 (5 cols) */}
+          <SpotlightCard className="md:col-span-5 rounded-3xl bg-[#F4F8FF] border border-[#D0DFF5] p-7 sm:p-8 flex flex-col justify-between space-y-6">
+            <Compass className="w-7 h-7 text-[#084BAD]" />
+            <div className="space-y-2">
+              <h3 className="font-heading text-xl font-extrabold text-[#071A3C]">
+                Choisissez le service
+              </h3>
+              <p className="text-sm text-[#35507D] leading-relaxed">
+                Moto Taxi, Restaurant, Super Marché, Colis, Pharmacie ou Boutique
+                directement depuis l&apos;accueil selon votre zone à Bamako.
+              </p>
+            </div>
+          </SpotlightCard>
+
+          {/* Tile 2 (7 cols — Monochrome Blue Accent with Surgical Orange Price) */}
+          <SpotlightCard
+            spotlightColor="rgba(255, 107, 0, 0.14)"
+            className="md:col-span-7 rounded-3xl bg-[#084BAD] border border-[#0F6BE9] p-7 sm:p-8 flex flex-col justify-between space-y-6 text-white"
+          >
+            <div className="flex items-center justify-between">
+              <Calculator className="w-7 h-7 text-blue-200" />
+              <span className="font-heading text-2xl font-extrabold text-[#FF6B00] bg-white px-3.5 py-1 rounded-xl tabular-nums">
+                100% FCFA
+              </span>
+            </div>
+            <div className="space-y-2">
+              <h3 className="font-heading text-2xl font-extrabold text-white">
+                Prix garanti avant validation
+              </h3>
+              <p className="text-sm text-blue-100 leading-relaxed max-w-xl">
+                Consultez le tarif exact de la course ou des frais de livraison
+                ainsi que le délai estimé avant de confirmer. Zéro négociation.
+              </p>
+            </div>
+          </SpotlightCard>
+
+          {/* Tile 3 (7 cols) */}
+          <SpotlightCard className="md:col-span-7 rounded-3xl bg-[#E8F0FE] border border-[#C2D6F5] p-7 sm:p-8 flex flex-col justify-between space-y-6">
+            <Radio className="w-7 h-7 text-[#FF6B00]" />
+            <div className="space-y-2">
+              <h3 className="font-heading text-2xl font-extrabold text-[#071A3C]">
+                Suivez en temps réel
+              </h3>
+              <p className="text-sm text-[#35507D] leading-relaxed max-w-xl">
+                Suivez la préparation de votre commande, le départ du coursier
+                ou l&apos;approche de votre Moto Taxi en direct sur la carte avec
+                notifications push instantanées.
+              </p>
+            </div>
+          </SpotlightCard>
+
+          {/* Tile 4 (5 cols) */}
+          <SpotlightCard className="md:col-span-5 rounded-3xl bg-[#F4F8FF] border border-[#D0DFF5] p-7 sm:p-8 flex flex-col justify-between space-y-6">
+            <Wallet className="w-7 h-7 text-[#084BAD]" />
+            <div className="space-y-2">
+              <h3 className="font-heading text-xl font-extrabold text-[#071A3C]">
+                Payez simplement
+              </h3>
+              <p className="text-sm text-[#35507D] leading-relaxed">
+                Réglez en espèces à la livraison ou via votre portefeuille Delix
+                avec historique et reçu instantané.
+              </p>
+            </div>
+          </SpotlightCard>
         </div>
       </div>
     </section>
