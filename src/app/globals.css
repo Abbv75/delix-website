@@ -83,3 +83,8 @@ body {
     radial-gradient(ellipse 50% 40% at 10% 0%, rgba(8, 75, 173, 0.08), transparent 65%),
     linear-gradient(180deg, #E8F0FE 0%, #F4F8FF 52%, #FFFFFF 100%);
 }
+
+/* Minimalist light monochrome blue-slate style for OpenStreetMap tiles */
+.delix-osm-tiles .leaflet-tile-pane {
+  filter: grayscale(90%) contrast(0.95) brightness(1.06) sepia(15%) hue-rotate(182deg) saturate(1.35);
+}

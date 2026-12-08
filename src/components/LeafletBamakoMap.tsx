@@ -197,7 +197,7 @@ export function LeafletBamakoMap({
       </div>
 
       {/* Leaflet Map Canvas */}
-      <div ref={containerRef} className="w-full h-full z-0" />
+      <div ref={containerRef} className="w-full h-full z-0 delix-osm-tiles" />
     </div>
   );
 }
