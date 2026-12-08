@@ -28,21 +28,21 @@ export function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#080E1C]/88 backdrop-blur-xl border-b border-white/10 py-3"
+          ? "bg-white/90 backdrop-blur-xl border-b border-[#D0DFF5] py-3 shadow-[0_4px_24px_-8px_rgba(8,75,173,0.12)]"
           : "bg-transparent py-5"
       }`}
     >
       <div className="section-container flex items-center justify-between gap-6">
         {/* Brand */}
         <Link href="/" className="flex items-center gap-3 group shrink-0">
-          <div className="w-9 h-9 rounded-lg bg-[#084BAD] p-1.5 border border-white/15 flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+          <div className="w-9 h-9 rounded-lg bg-[#084BAD] p-1.5 flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
             <img
               src="/images/logo.png"
               alt="Logo Delix"
               className="w-full h-full object-contain"
             />
           </div>
-          <span className="font-heading font-bold text-xl tracking-tight text-white">
+          <span className="font-heading font-extrabold text-xl tracking-tight text-[#071A3C]">
             Delix
           </span>
         </Link>
@@ -58,10 +58,10 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
                   active
-                    ? "text-white bg-white/10"
-                    : "text-slate-300 hover:text-white hover:bg-white/5"
+                    ? "text-[#084BAD] bg-[#E8F0FE]"
+                    : "text-[#35507D] hover:text-[#084BAD] hover:bg-[#E8F0FE]/60"
                 }`}
               >
                 {link.label}
@@ -70,11 +70,11 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right CTA */}
+        {/* Right CTA - Surgical Orange */}
         <div className="hidden md:flex items-center gap-3 shrink-0">
           <Link
             href="/#telecharger"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#FF7A00] hover:bg-[#FF8C24] active:translate-y-px text-[#080E1C] text-sm font-bold transition-all"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#FF6B00] hover:bg-[#E65F00] active:translate-y-px text-white text-sm font-bold transition-all shadow-[0_6px_18px_-4px_rgba(255,107,0,0.45)]"
           >
             <span>Télécharger</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -86,7 +86,7 @@ export function Navbar() {
           type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Menu"
-          className="md:hidden p-2 rounded-lg bg-[#162038] border border-white/10 text-slate-200 hover:text-white"
+          className="md:hidden p-2 rounded-lg bg-white border border-[#D0DFF5] text-[#071A3C]"
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -94,7 +94,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden mt-3 mx-4 rounded-2xl bg-[#0F172A]/95 backdrop-blur-xl border border-white/10 p-4 space-y-1 shadow-2xl">
+        <div className="md:hidden mt-3 mx-4 rounded-2xl bg-white border border-[#D0DFF5] p-4 space-y-1 shadow-xl">
           {NAV_LINKS.map((link) => {
             const active =
               link.href === "/"
@@ -107,19 +107,19 @@ export function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className={`block px-4 py-3 rounded-lg text-sm font-semibold transition-colors ${
                   active
-                    ? "bg-[#0F6BE9] text-white"
-                    : "text-slate-300 hover:bg-white/5 hover:text-white"
+                    ? "bg-[#E8F0FE] text-[#084BAD]"
+                    : "text-[#35507D] hover:bg-[#F4F8FF] hover:text-[#071A3C]"
                 }`}
               >
                 {link.label}
               </Link>
             );
           })}
-          <div className="pt-3 mt-2 border-t border-white/10">
+          <div className="pt-3 mt-2 border-t border-[#D0DFF5]">
             <Link
               href="/#telecharger"
               onClick={() => setMobileOpen(false)}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[#FF7A00] text-[#080E1C] text-sm font-bold"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[#FF6B00] text-white text-sm font-bold"
             >
               <span>Télécharger l&apos;application</span>
               <ArrowUpRight className="w-4 h-4" />

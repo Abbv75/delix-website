@@ -19,7 +19,7 @@ const TECH_PILLARS = [
       "Une base de code fluide à 60 FPS avec navigation par modules (Moto Taxi, Restaurant, Super Marché, Colis, Pharmacie, Boutique) et accès invité sans friction.",
     points: [
       "Action avant navigation : recherche de trajet dès l'accueil",
-      "Support natif mode clair & mode sombre (Canopée Delix)",
+      "Support natif mode clair & mode sombre",
       "Accessibilité : cibles tactiles >= 44pt et redimensionnement du texte",
     ],
   },
@@ -63,7 +63,7 @@ const CAPABILITIES = [
   {
     icon: Moon,
     title: "Design System adaptatif",
-    desc: "Palette Bleu Royal (#084BAD) et Orange Mobilité (#FF7A00) calibrée pour la lisibilité en plein soleil comme de nuit.",
+    desc: "Palette Bleu Royal (#084BAD) et Orange Mobilité (#FF6B00) calibrée pour la lisibilité en plein soleil comme de nuit.",
   },
   {
     icon: Bell,
@@ -84,18 +84,15 @@ const CAPABILITIES = [
 
 export default function FeaturesPage() {
   return (
-    <div className="pt-28 pb-20 delix-canopy-bg min-h-screen">
+    <div className="pt-28 pb-24 delix-light-canopy min-h-screen">
       <div className="section-container space-y-20">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="inline-block px-3.5 py-1 rounded-full bg-[#0F6BE9]/15 border border-[#0F6BE9]/30 text-[#7BB3FF] text-xs font-bold uppercase tracking-wider">
-            Socle Technologique Delix
-          </span>
-          <h1 className="font-heading text-4xl sm:text-5xl font-bold text-white tracking-tight">
+          <h1 className="font-heading text-4xl sm:text-5xl font-extrabold text-[#071A3C] tracking-tight text-balance">
             L&apos;ingénierie derrière{" "}
-            <span className="text-[#38BDF8]">chaque livraison</span>
+            <span className="text-[#FF6B00]">chaque livraison</span>
           </h1>
-          <p className="text-[#A9B7D0] text-base sm:text-lg">
+          <p className="text-[#35507D] text-base sm:text-lg font-medium">
             Découvrez l&apos;architecture réelle qui relie l&apos;application
             client, l&apos;application livreur et le backend multi-services à
             Bamako.
@@ -109,32 +106,32 @@ export default function FeaturesPage() {
             return (
               <div
                 key={pillar.title}
-                className="glass-panel rounded-3xl p-7 flex flex-col justify-between space-y-6"
+                className="rounded-3xl bg-white border border-[#D0DFF5] p-7 flex flex-col justify-between space-y-6 shadow-[0_12px_36px_-16px_rgba(8,75,173,0.1)]"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <div className="w-12 h-12 rounded-2xl bg-[#0F6BE9]/20 border border-[#0F6BE9]/35 flex items-center justify-center">
-                      <Icon className="w-6 h-6 text-[#38BDF8]" />
+                    <div className="w-12 h-12 rounded-2xl bg-[#E8F0FE] flex items-center justify-center">
+                      <Icon className="w-6 h-6 text-[#084BAD]" />
                     </div>
-                    <span className="px-3 py-1 rounded-full bg-[#0B1121] border border-[#2B3759] text-[11px] font-mono text-[#FF8C24]">
+                    <span className="px-3 py-1 rounded-md bg-[#F4F8FF] border border-[#D0DFF5] text-[11px] font-mono font-semibold text-[#084BAD]">
                       {pillar.badge}
                     </span>
                   </div>
-                  <h2 className="font-heading text-xl font-bold text-white">
+                  <h2 className="font-heading text-xl font-extrabold text-[#071A3C]">
                     {pillar.title}
                   </h2>
-                  <p className="text-sm text-[#A9B7D0] leading-relaxed">
+                  <p className="text-sm text-[#35507D] leading-relaxed">
                     {pillar.description}
                   </p>
                 </div>
 
-                <ul className="space-y-2 pt-3 border-t border-[#2B3759]">
+                <ul className="space-y-2 pt-3 border-t border-[#E8F0FE]">
                   {pillar.points.map((pt) => (
                     <li
                       key={pt}
-                      className="text-xs text-slate-300 flex items-start gap-2"
+                      className="text-xs font-medium text-[#071A3C] flex items-start gap-2"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#34D399] mt-1.5 shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B00] mt-1.5 shrink-0" />
                       <span>{pt}</span>
                     </li>
                   ))}
@@ -147,7 +144,7 @@ export default function FeaturesPage() {
         {/* Capabilities Bento */}
         <div className="space-y-8">
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="font-heading text-3xl font-bold text-white">
+            <h2 className="font-heading text-3xl font-extrabold text-[#071A3C]">
               Conçu pour les conditions réelles du terrain
             </h2>
           </div>
@@ -158,13 +155,13 @@ export default function FeaturesPage() {
               return (
                 <div
                   key={cap.title}
-                  className="rounded-2xl bg-[#131B30] border border-[#2B3759] p-6 space-y-3"
+                  className="rounded-2xl bg-white border border-[#D0DFF5] p-6 space-y-3"
                 >
-                  <Icon className="w-6 h-6 text-[#FF8C24]" />
-                  <h3 className="font-heading text-lg font-bold text-white">
+                  <Icon className="w-6 h-6 text-[#084BAD]" />
+                  <h3 className="font-heading text-lg font-extrabold text-[#071A3C]">
                     {cap.title}
                   </h3>
-                  <p className="text-sm text-[#A9B7D0] leading-relaxed">
+                  <p className="text-sm text-[#35507D] leading-relaxed">
                     {cap.desc}
                   </p>
                 </div>

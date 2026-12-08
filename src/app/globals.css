@@ -1,43 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --background: #080E1C;
-  --foreground: #F8FAFC;
-  --canopy-top: #04102B;
-  --canopy-bottom: #081D4A;
-  --surface: #0F172A;
-  --surface-elevated: #162038;
-  --border-hairline: rgba(148, 163, 184, 0.14);
-  --delix-blue: #0F6BE9;
-  --delix-royal: #084BAD;
-  --delix-orange: #FF7A00;
-  --delix-emerald: #10B981;
-  --font-sans: "Plus Jakarta Sans", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-heading: "Space Grotesk", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bg-canvas: #F4F8FF;
+  --bg-surface: #FFFFFF;
+  --bg-tint: #E8F0FE;
+  --ink-primary: #071A3C;
+  --ink-secondary: #35507D;
+  --blue-royal: #084BAD;
+  --blue-bright: #0F6BE9;
+  --border-blue: #D0DFF5;
+  --accent-orange: #FF6B00;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Browser surfaces */
 ::selection {
-  background-color: #FF7A00;
-  color: #080E1C;
+  background-color: #FF6B00;
+  color: #FFFFFF;
 }
 
 :focus-visible {
-  outline: 2px solid #FF7A00;
+  outline: 2px solid #FF6B00;
   outline-offset: 3px;
 }
 
@@ -45,14 +42,14 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #080E1C;
+  background: #E8F0FE;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1E293B;
+  background: #8FB2E8;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0F6BE9;
+  background: #084BAD;
 }
 
 .font-heading {
@@ -80,9 +77,9 @@ body {
   }
 }
 
-.delix-canopy-bg {
+.delix-light-canopy {
   background:
-    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(15, 107, 233, 0.24), transparent 70%),
-    radial-gradient(ellipse 50% 45% at 88% 10%, rgba(255, 122, 0, 0.14), transparent 65%),
-    linear-gradient(180deg, #04102B 0%, #081D4A 38%, #080E1C 100%);
+    radial-gradient(ellipse 65% 55% at 85% 15%, rgba(15, 107, 233, 0.10), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 10% 0%, rgba(8, 75, 173, 0.08), transparent 65%),
+    linear-gradient(180deg, #E8F0FE 0%, #F4F8FF 52%, #FFFFFF 100%);
 }

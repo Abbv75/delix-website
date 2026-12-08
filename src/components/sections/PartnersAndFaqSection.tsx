@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Link from "next/link";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { toast } from "sonner";
 import { Bike, Store, ArrowUpRight, ChevronDown } from "lucide-react";
 
@@ -26,6 +27,12 @@ const FAQS = [
 
 export function PartnersAndFaqSection() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
+  const ctaRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ctaRef,
+    offset: ["start end", "end start"],
+  });
+  const cardScale = useTransform(scrollYProgress, [0, 0.5], [0.96, 1]);
 
   const handleStoreClick = (storeName: string) => {
     toast.info(`Application Delix sur ${storeName}`, {
@@ -37,37 +44,37 @@ export function PartnersAndFaqSection() {
   return (
     <>
       {/* Partners Split */}
-      <section className="py-20 bg-[#0B1224] border-t border-white/10">
+      <section className="py-20 bg-[#F4F8FF] border-t border-[#D0DFF5]">
         <div className="section-container">
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="rounded-2xl bg-[#0F172A] border border-white/10 p-8 sm:p-10 flex flex-col justify-between space-y-8">
+            <div className="rounded-2xl bg-white border border-[#D0DFF5] p-8 sm:p-10 flex flex-col justify-between space-y-8 shadow-[0_12px_36px_-14px_rgba(8,75,173,0.1)]">
               <div className="space-y-4">
-                <Bike className="w-7 h-7 text-[#FF7A00]" />
-                <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white">
+                <Bike className="w-7 h-7 text-[#FF6B00]" />
+                <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#071A3C]">
                   Conduire & livrer avec Delix
                 </h3>
-                <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+                <p className="text-[#35507D] text-sm sm:text-base leading-relaxed">
                   Générez des revenus flexibles à Bamako avec l&apos;application
-                  dédiée <strong className="text-white">Delix Livreur</strong> :
+                  dédiée <strong className="text-[#071A3C]">Delix Livreur</strong> :
                   courses Moto Taxi, livraisons repas, colis et courses.
                 </p>
               </div>
               <Link
                 href="/partenaires#livreur"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#FF7A00] hover:bg-[#FF8C24] text-[#080E1C] text-sm font-bold self-start transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#FF6B00] hover:bg-[#E65F00] text-white text-sm font-bold self-start transition-colors shadow-[0_6px_18px_-4px_rgba(255,107,0,0.45)]"
               >
                 <span>Rejoindre la flotte</span>
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
             </div>
 
-            <div className="rounded-2xl bg-[#0F172A] border border-white/10 p-8 sm:p-10 flex flex-col justify-between space-y-8">
+            <div className="rounded-2xl bg-white border border-[#D0DFF5] p-8 sm:p-10 flex flex-col justify-between space-y-8 shadow-[0_12px_36px_-14px_rgba(8,75,173,0.1)]">
               <div className="space-y-4">
-                <Store className="w-7 h-7 text-[#38BDF8]" />
-                <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white">
+                <Store className="w-7 h-7 text-[#084BAD]" />
+                <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#071A3C]">
                   Vendre sur la super-app
                 </h3>
-                <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+                <p className="text-[#35507D] text-sm sm:text-base leading-relaxed">
                   Restaurants, supermarchés, pharmacies et boutiques : boostez
                   vos ventes en ligne et confiez la livraison à nos coursiers
                   vérifiés.
@@ -75,7 +82,7 @@ export function PartnersAndFaqSection() {
               </div>
               <Link
                 href="/partenaires#commercant"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0F6BE9] hover:bg-[#1D7AFC] text-white text-sm font-bold self-start transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#084BAD] hover:bg-[#0F6BE9] text-white text-sm font-bold self-start transition-colors"
               >
                 <span>Ouvrir votre boutique</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -86,13 +93,13 @@ export function PartnersAndFaqSection() {
       </section>
 
       {/* FAQ */}
-      <section className="py-24 bg-[#080E1C]">
+      <section className="py-24 bg-white">
         <div className="section-container max-w-3xl">
-          <h2 className="font-heading text-3xl sm:text-4xl font-bold text-white mb-10">
+          <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#071A3C] mb-10">
             Questions fréquentes
           </h2>
 
-          <div className="divide-y divide-white/10 border-y border-white/10">
+          <div className="divide-y divide-[#D0DFF5] border-y border-[#D0DFF5]">
             {FAQS.map((item, idx) => {
               const isOpen = openIdx === idx;
               return (
@@ -102,17 +109,17 @@ export function PartnersAndFaqSection() {
                     onClick={() => setOpenIdx(isOpen ? null : idx)}
                     className="w-full py-5 text-left flex items-center justify-between gap-6"
                   >
-                    <span className="font-heading font-semibold text-white text-base sm:text-lg">
+                    <span className="font-heading font-bold text-[#071A3C] text-base sm:text-lg">
                       {item.q}
                     </span>
                     <ChevronDown
-                      className={`w-5 h-5 text-[#FF7A00] shrink-0 transition-transform duration-200 ${
+                      className={`w-5 h-5 text-[#FF6B00] shrink-0 transition-transform duration-200 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="pb-5 text-sm text-slate-300 leading-relaxed max-w-[65ch]">
+                    <div className="pb-5 text-sm text-[#35507D] leading-relaxed max-w-[65ch]">
                       {item.a}
                     </div>
                   )}
@@ -123,13 +130,16 @@ export function PartnersAndFaqSection() {
         </div>
       </section>
 
-      {/* Download CTA */}
-      <section id="telecharger" className="py-20 bg-[#080E1C]">
+      {/* Download CTA - Deep Royal Blue Anchor */}
+      <section ref={ctaRef} id="telecharger" className="py-20 bg-white">
         <div className="section-container">
-          <div className="rounded-3xl bg-gradient-to-br from-[#04102B] via-[#084BAD] to-[#0F6BE9] p-8 sm:p-14 border border-white/15">
+          <motion.div
+            style={{ scale: cardScale }}
+            className="rounded-3xl bg-gradient-to-br from-[#062256] via-[#084BAD] to-[#0F6BE9] p-8 sm:p-14 shadow-[0_32px_80px_-20px_rgba(8,75,173,0.45)] will-change-transform"
+          >
             <div className="grid lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-7 space-y-5">
-                <h2 className="font-heading text-3xl sm:text-5xl font-bold text-white leading-[1.08] text-balance">
+                <h2 className="font-heading text-3xl sm:text-5xl font-extrabold text-white leading-[1.06] text-balance">
                   Téléchargez Delix sur iOS et Android.
                 </h2>
                 <p className="text-blue-100 text-base max-w-xl leading-relaxed">
@@ -163,7 +173,7 @@ export function PartnersAndFaqSection() {
               </div>
 
               <div className="lg:col-span-5 grid sm:grid-cols-2 lg:grid-cols-1 gap-4">
-                <div className="rounded-2xl bg-[#04102B]/75 border border-white/15 p-5 space-y-1.5">
+                <div className="rounded-2xl bg-[#04183D]/70 border border-white/15 p-5 space-y-1.5">
                   <p className="text-white font-heading font-bold text-lg">
                     Delix Client
                   </p>
@@ -171,7 +181,7 @@ export function PartnersAndFaqSection() {
                     Commandez vos courses Moto Taxi et livraisons en 1 à 2 gestes.
                   </p>
                 </div>
-                <div className="rounded-2xl bg-[#04102B]/75 border border-white/15 p-5 space-y-1.5">
+                <div className="rounded-2xl bg-[#04183D]/70 border border-white/15 p-5 space-y-1.5">
                   <p className="text-white font-heading font-bold text-lg">
                     Delix Livreur
                   </p>
@@ -181,7 +191,7 @@ export function PartnersAndFaqSection() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
     </>

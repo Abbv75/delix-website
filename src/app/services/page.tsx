@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import {
   Bike,
   Package,
@@ -10,8 +9,6 @@ import {
   Navigation,
   Clock,
   Check,
-  ArrowRight,
-  Calculator,
 } from "lucide-react";
 import {
   BAMAKO_ZONES,
@@ -26,57 +23,49 @@ export default function ServicesPage() {
   const [pickup, setPickup] = useState("aci2000");
   const [dropoff, setDropoff] = useState("badalabougou");
   const [weightTier, setWeightTier] = useState<"standard" | "heavy">("standard");
-  const [deliveryModule, setDeliveryModule] = useState("Restaurant");
+  const [commerceModule, setCommerceModule] = useState("Restaurant");
 
   const result = estimateDelixPrice(tab, pickup, dropoff, weightTier);
 
   return (
-    <div className="pt-28 pb-20 delix-canopy-bg min-h-screen">
+    <div className="pt-28 pb-24 delix-light-canopy min-h-screen">
       <div className="section-container space-y-20">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="inline-block px-3.5 py-1 rounded-full bg-[#0F6BE9]/15 border border-[#0F6BE9]/30 text-[#7BB3FF] text-xs font-bold uppercase tracking-wider">
-            6 Services • 1 Super-App
-          </span>
-          <h1 className="font-heading text-4xl sm:text-5xl font-bold text-white tracking-tight">
-            Nos Services &{" "}
-            <span className="text-[#FF8C24]">Simulateur de Tarifs</span>
+          <h1 className="font-heading text-4xl sm:text-5xl font-extrabold text-[#071A3C] tracking-tight text-balance">
+            Tous les services{" "}
+            <span className="text-[#FF6B00]">Delix</span> en détail
           </h1>
-          <p className="text-[#A9B7D0] text-base sm:text-lg">
-            Estimez en quelques secondes le coût de votre trajet Moto Taxi, de
-            votre envoi de colis ou de votre livraison de commande à Bamako.
+          <p className="text-[#35507D] text-base sm:text-lg font-medium">
+            Estimez le prix de votre trajet Moto Taxi, de votre envoi de colis
+            ou de votre livraison de commande en FCFA avant de commander.
           </p>
         </div>
 
-        {/* 3-Tab Simulator */}
+        {/* 3-Tab Interactive Simulator */}
         <section
           id="simulateur"
-          className="scroll-mt-28 glass-panel rounded-3xl p-6 sm:p-10 max-w-4xl mx-auto shadow-2xl"
+          className="scroll-mt-28 rounded-3xl bg-white border border-[#D0DFF5] p-6 sm:p-10 max-w-4xl mx-auto shadow-[0_24px_60px_-20px_rgba(8,75,173,0.16)]"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#2B3759]">
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-[#0F6BE9]/20 border border-[#0F6BE9]/40 flex items-center justify-center">
-                <Calculator className="w-5 h-5 text-[#38BDF8]" />
-              </div>
-              <div>
-                <h2 className="font-heading text-xl font-bold text-white">
-                  Simulateur Multi-Services Delix
-                </h2>
-                <p className="text-xs text-slate-400">
-                  Tarifs indicatifs en FCFA selon les zones de Bamako
-                </p>
-              </div>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <h2 className="font-heading text-2xl font-extrabold text-[#071A3C]">
+                Simulateur de tarif Delix
+              </h2>
+              <p className="text-xs text-[#35507D] font-medium">
+                Estimation en FCFA entre les principaux quartiers de Bamako
+              </p>
             </div>
 
             {/* 3 Tabs */}
-            <div className="inline-flex flex-wrap rounded-xl bg-[#0B1121] p-1 border border-[#2B3759] gap-1">
+            <div className="inline-flex flex-wrap rounded-xl bg-[#F4F8FF] p-1 border border-[#D0DFF5] gap-1">
               <button
                 type="button"
                 onClick={() => setTab("moto")}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
                   tab === "moto"
-                    ? "bg-[#FF7A00] text-white"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-[#084BAD] text-white shadow"
+                    : "text-[#35507D] hover:text-[#071A3C]"
                 }`}
               >
                 <Bike className="w-3.5 h-3.5" />
@@ -87,8 +76,8 @@ export default function ServicesPage() {
                 onClick={() => setTab("parcel")}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
                   tab === "parcel"
-                    ? "bg-[#0F6BE9] text-white"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-[#084BAD] text-white shadow"
+                    : "text-[#35507D] hover:text-[#071A3C]"
                 }`}
               >
                 <Package className="w-3.5 h-3.5" />
@@ -99,8 +88,8 @@ export default function ServicesPage() {
                 onClick={() => setTab("delivery")}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
                   tab === "delivery"
-                    ? "bg-[#059669] text-white"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-[#084BAD] text-white shadow"
+                    : "text-[#35507D] hover:text-[#071A3C]"
                 }`}
               >
                 <ShoppingBag className="w-3.5 h-3.5" />
@@ -109,10 +98,10 @@ export default function ServicesPage() {
             </div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-5 py-6">
+          <div className="grid sm:grid-cols-2 gap-4 mb-6">
             <div>
-              <label className="text-xs font-semibold text-slate-300 mb-1.5 flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#0F6BE9]" />
+              <label className="text-xs font-semibold text-[#35507D] mb-1.5 flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-[#084BAD]" />
                 {tab === "delivery"
                   ? "Quartier du commerce / restaurant"
                   : "Point de départ / récupération"}
@@ -120,183 +109,177 @@ export default function ServicesPage() {
               <select
                 value={pickup}
                 onChange={(e) => setPickup(e.target.value)}
-                className="w-full rounded-xl bg-[#0B1121] border border-[#2B3759] px-4 py-3 text-sm text-white focus:outline-none focus:border-[#0F6BE9]"
+                className="w-full rounded-xl bg-[#F4F8FF] border border-[#D0DFF5] px-4 py-3 text-sm font-medium text-[#071A3C] focus:outline-none focus:border-[#084BAD]"
               >
                 {BAMAKO_ZONES.map((z) => (
                   <option key={z.id} value={z.id}>
-                    {z.name}
+                    {z.name} ({z.zone})
                   </option>
                 ))}
               </select>
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-300 mb-1.5 flex items-center gap-1.5">
-                <Navigation className="w-3.5 h-3.5 text-[#FF7A00]" />
-                {tab === "delivery" ? "Votre adresse de livraison" : "Destination"}
+              <label className="text-xs font-semibold text-[#35507D] mb-1.5 flex items-center gap-1.5">
+                <Navigation className="w-3.5 h-3.5 text-[#FF6B00]" />
+                {tab === "delivery"
+                  ? "Adresse de livraison client"
+                  : "Destination"}
               </label>
               <select
                 value={dropoff}
                 onChange={(e) => setDropoff(e.target.value)}
-                className="w-full rounded-xl bg-[#0B1121] border border-[#2B3759] px-4 py-3 text-sm text-white focus:outline-none focus:border-[#FF7A00]"
+                className="w-full rounded-xl bg-[#F4F8FF] border border-[#D0DFF5] px-4 py-3 text-sm font-medium text-[#071A3C] focus:outline-none focus:border-[#084BAD]"
               >
                 {BAMAKO_ZONES.map((z) => (
                   <option key={z.id} value={z.id}>
-                    {z.name}
+                    {z.name} ({z.zone})
                   </option>
                 ))}
               </select>
             </div>
-
-            {tab === "parcel" && (
-              <div className="md:col-span-2">
-                <label className="block text-xs font-semibold text-slate-300 mb-2">
-                  Format du colis
-                </label>
-                <div className="grid sm:grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setWeightTier("standard")}
-                    className={`p-3 rounded-xl border text-left transition-all ${
-                      weightTier === "standard"
-                        ? "bg-[#0F6BE9]/20 border-[#0F6BE9] text-white"
-                        : "bg-[#0B1121] border-[#2B3759] text-slate-400"
-                    }`}
-                  >
-                    <span className="block text-sm font-bold">
-                      Pli ou Colis Standard (&lt; 5 kg)
-                    </span>
-                    <span className="text-xs opacity-80">
-                      Documents, petits paquets, enveloppes
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setWeightTier("heavy")}
-                    className={`p-3 rounded-xl border text-left transition-all ${
-                      weightTier === "heavy"
-                        ? "bg-[#0F6BE9]/20 border-[#0F6BE9] text-white"
-                        : "bg-[#0B1121] border-[#2B3759] text-slate-400"
-                    }`}
-                  >
-                    <span className="block text-sm font-bold">
-                      Colis Volumineux / Fragile (5 - 20 kg)
-                    </span>
-                    <span className="text-xs opacity-80">
-                      Cartons, équipements, commandes e-commerce
-                    </span>
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {tab === "delivery" && (
-              <div className="md:col-span-2">
-                <label className="block text-xs font-semibold text-slate-300 mb-2">
-                  Type de commerce
-                </label>
-                <div className="flex flex-wrap gap-2">
-                  {["Restaurant", "Super Marché", "Pharmacie", "Boutique"].map(
-                    (m) => (
-                      <button
-                        key={m}
-                        type="button"
-                        onClick={() => setDeliveryModule(m)}
-                        className={`px-4 py-2 rounded-xl text-xs font-bold border transition-all ${
-                          deliveryModule === m
-                            ? "bg-[#059669]/25 border-[#34D399] text-white"
-                            : "bg-[#0B1121] border-[#2B3759] text-slate-400"
-                        }`}
-                      >
-                        {m}
-                      </button>
-                    )
-                  )}
-                </div>
-              </div>
-            )}
           </div>
 
-          <div className="pt-5 border-t border-[#2B3759] flex flex-wrap items-center justify-between gap-4">
+          {tab === "parcel" && (
+            <div className="mb-6 flex flex-wrap items-center gap-3">
+              <span className="text-xs font-semibold text-[#35507D]">
+                Format du colis :
+              </span>
+              <button
+                type="button"
+                onClick={() => setWeightTier("standard")}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-bold border ${
+                  weightTier === "standard"
+                    ? "bg-[#E8F0FE] border-[#084BAD] text-[#084BAD]"
+                    : "bg-[#F4F8FF] border-[#D0DFF5] text-[#35507D]"
+                }`}
+              >
+                Pli / Colis standard (&lt; 5 kg)
+              </button>
+              <button
+                type="button"
+                onClick={() => setWeightTier("heavy")}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-bold border ${
+                  weightTier === "heavy"
+                    ? "bg-[#E8F0FE] border-[#084BAD] text-[#084BAD]"
+                    : "bg-[#F4F8FF] border-[#D0DFF5] text-[#35507D]"
+                }`}
+              >
+                Colis volumineux / Fragile
+              </button>
+            </div>
+          )}
+
+          {tab === "delivery" && (
+            <div className="mb-6 flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold text-[#35507D] mr-1">
+                Module :
+              </span>
+              {["Restaurant", "Super Marché", "Pharmacie", "Boutique"].map(
+                (m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => setCommerceModule(m)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold border ${
+                      commerceModule === m
+                        ? "bg-[#E8F0FE] border-[#084BAD] text-[#084BAD]"
+                        : "bg-[#F4F8FF] border-[#D0DFF5] text-[#35507D]"
+                    }`}
+                  >
+                    {m}
+                  </button>
+                )
+              )}
+            </div>
+          )}
+
+          {/* Result Banner */}
+          <div className="rounded-2xl bg-[#F4F8FF] border border-[#D0DFF5] p-5 flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
-              <p className="text-xs text-slate-400">
-                {tab === "delivery"
-                  ? `Frais de livraison ${deliveryModule}`
-                  : tab === "parcel"
-                  ? "Tarif coursier estimé"
-                  : "Tarif course Moto Taxi"}{" "}
-                • {result.distanceKm} • ~{result.duration}
+              <p className="text-xs text-[#35507D] font-medium">
+                {tab === "moto" && "Course Moto Taxi estimée"}
+                {tab === "parcel" && "Tarif Coursier Colis estimé"}
+                {tab === "delivery" && `Frais de livraison (${commerceModule})`}
               </p>
-              <p className="font-heading text-3xl sm:text-4xl font-bold text-white">
+              <p className="font-heading text-3xl font-extrabold text-[#071A3C] tabular-nums">
                 {result.price.toLocaleString("fr-FR")}{" "}
-                <span className="text-base text-[#FF8C24]">FCFA</span>
+                <span className="text-base font-bold text-[#FF6B00]">FCFA</span>
               </p>
             </div>
-            <Link
-              href="/#telecharger"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#FF7A00] to-[#FF5500] text-white text-sm font-bold shadow-lg shadow-orange-600/20"
-            >
-              <span>Commander dans l&apos;app</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="flex items-center gap-6 text-xs">
+              <div>
+                <span className="block text-[#35507D]">Distance</span>
+                <span className="font-bold text-[#071A3C] tabular-nums">{result.distanceKm}</span>
+              </div>
+              <div>
+                <span className="block text-[#35507D]">Temps estimé</span>
+                <span className="font-bold text-[#084BAD] flex items-center gap-1 tabular-nums">
+                  <Clock className="w-3.5 h-3.5" />
+                  {result.duration}
+                </span>
+              </div>
+            </div>
           </div>
         </section>
 
         {/* Detailed 6 Modules */}
         <section className="space-y-8">
-          <h2 className="font-heading text-3xl font-bold text-white text-center">
-            Détail des 6 Verticales Delix
-          </h2>
+          <div className="text-center max-w-2xl mx-auto">
+            <h2 className="font-heading text-3xl font-extrabold text-[#071A3C]">
+              Les 6 verticales de la super-app
+            </h2>
+          </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="space-y-6">
             {DELIX_MODULES.map((mod) => (
               <div
                 key={mod.id}
                 id={mod.id}
-                className="scroll-mt-28 rounded-3xl bg-[#131B30] border border-[#2B3759] overflow-hidden flex flex-col"
+                className="scroll-mt-28 rounded-3xl bg-white border border-[#D0DFF5] overflow-hidden grid lg:grid-cols-12 shadow-[0_12px_36px_-16px_rgba(8,75,173,0.1)]"
               >
-                <div className="relative h-48">
+                <div className="lg:col-span-4 relative min-h-[220px] bg-[#084BAD]">
                   <img
                     src={mod.bannerImage}
                     alt={mod.name}
-                    className="w-full h-full object-cover opacity-85"
+                    className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#131B30] via-[#131B30]/35 to-transparent" />
-                  <div className="absolute bottom-4 left-5 flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-2xl bg-[#1A233B] border border-[#2B3759] p-2">
-                      <img
-                        src={mod.iconImage}
-                        alt={mod.shortName}
-                        className="w-full h-full object-contain"
-                      />
-                    </div>
-                    <div>
-                      <h3 className="font-heading text-2xl font-bold text-white">
-                        {mod.name}
-                      </h3>
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#34D399]">
-                        <Clock className="w-3.5 h-3.5" />
+                </div>
+
+                <div className="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-4 flex-wrap">
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={mod.iconImage}
+                          alt={mod.shortName}
+                          className="w-10 h-10 object-contain"
+                        />
+                        <h3 className="font-heading text-2xl font-extrabold text-[#071A3C]">
+                          {mod.name}
+                        </h3>
+                      </div>
+                      <span className="px-3 py-1 rounded-md bg-[#E8F0FE] text-xs font-bold text-[#084BAD] tabular-nums">
                         Délai moyen : {mod.eta}
                       </span>
                     </div>
-                  </div>
-                </div>
 
-                <div className="p-6 space-y-4">
-                  <p className="text-sm text-[#A9B7D0] leading-relaxed">
-                    {mod.description}
-                  </p>
-                  <ul className="space-y-2">
+                    <p className="text-sm sm:text-base text-[#35507D] leading-relaxed">
+                      {mod.description}
+                    </p>
+                  </div>
+
+                  <div className="grid sm:grid-cols-3 gap-3 pt-2">
                     {mod.highlights.map((h) => (
-                      <li
+                      <div
                         key={h}
-                        className="flex items-start gap-2 text-xs text-slate-200"
+                        className="rounded-xl bg-[#F4F8FF] border border-[#D0DFF5] p-3 flex items-start gap-2 text-xs font-medium text-[#071A3C]"
                       >
-                        <Check className="w-4 h-4 text-[#FF8C24] shrink-0 mt-0.5" />
+                        <Check className="w-4 h-4 text-[#084BAD] shrink-0 mt-0.5" />
                         <span>{h}</span>
-                      </li>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 </div>
               </div>
             ))}
