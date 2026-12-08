@@ -14,6 +14,7 @@ import { BAMAKO_ZONES, DELIX_MODULES, estimateDelixPrice } from "@/lib/delix-dat
 import { SplitText, RotatingText } from "@/components/reactbits/SplitText";
 import { Magnet } from "@/components/reactbits/MagnetButton";
 import { MarqueeRow } from "@/components/reactbits/MarqueeRow";
+import { DotGrid } from "@/components/reactbits/DotGrid";
 
 export function HeroSection() {
   const [quickMode, setQuickMode] = useState<"moto" | "parcel">("moto");
@@ -26,7 +27,6 @@ export function HeroSection() {
     offset: ["start start", "end start"],
   });
 
-  const routeY = useTransform(scrollYProgress, [0, 1], [0, 110]);
   const textY = useTransform(scrollYProgress, [0, 1], [0, 45]);
   const phoneY = useTransform(scrollYProgress, [0, 1], [0, -70]);
   const dockY = useTransform(scrollYProgress, [0, 1], [0, -35]);
@@ -38,26 +38,15 @@ export function HeroSection() {
       ref={sectionRef}
       className="relative min-h-[94vh] flex flex-col justify-between pt-28 delix-light-canopy overflow-hidden"
     >
-      {/* Parallax route vectors */}
-      <motion.svg
-        style={{ y: routeY }}
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full opacity-[0.14] pointer-events-none will-change-transform"
-        viewBox="0 0 1440 900"
-        fill="none"
-      >
-        <path
-          d="M-80 620 C 320 520, 620 680, 1020 420 C 1220 290, 1380 310, 1520 240"
-          stroke="#084BAD"
-          strokeWidth="2.5"
-          strokeDasharray="10 10"
-        />
-        <path
-          d="M-40 760 C 380 660, 740 740, 1140 520 C 1300 430, 1400 450, 1520 410"
-          stroke="#FF6B00"
-          strokeWidth="2"
-        />
-      </motion.svg>
+      {/* Interactive Antigravity DotGrid Background */}
+      <DotGrid
+        dotSize={2.2}
+        gap={30}
+        proximity={160}
+        baseColor="rgba(8, 75, 173, 0.16)"
+        activeColor="rgba(15, 107, 233, 0.55)"
+        accentColor="rgba(255, 107, 0, 0.65)"
+      />
 
       <div className="section-container relative z-10 flex-1 flex items-center pb-14 lg:pb-16">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center w-full">
