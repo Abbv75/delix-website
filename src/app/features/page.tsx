@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import {
   Smartphone,
   Server,
@@ -10,6 +11,13 @@ import {
   Bike,
 } from "lucide-react";
 import { DotGrid } from "@/components/reactbits/DotGrid";
+
+export const metadata: Metadata = {
+  title: "Technologie & Architecture Multi-Services",
+  description:
+    "Découvrez le socle Flutter (delix-client, Delix-livreur) et le backend Laravel temps réel qui propulsent Delix à Bamako.",
+  alternates: { canonical: "/features" },
+};
 
 const TECH_PILLARS = [
   {

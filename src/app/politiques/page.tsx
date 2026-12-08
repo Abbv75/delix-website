@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import { COMPANY_INFO } from "@/lib/delix-data";
 import { DotGrid } from "@/components/reactbits/DotGrid";
+
+export const metadata: Metadata = {
+  title: "Mentions Légales, Confidentialité & CGU",
+  description:
+    "Consultez les mentions légales d'ecoBoosterLink, la politique de confidentialité et les conditions générales d'utilisation de Delix.",
+  alternates: { canonical: "/politiques" },
+};
 
 export default function PolitiquesPage() {
   return (
