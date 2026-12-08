@@ -2,77 +2,67 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Smartphone, Sparkles, CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 
 interface ShowcaseScreen {
   id: string;
-  tab: string;
+  label: string;
   title: string;
   description: string;
   image: string;
-  metricLabel: string;
-  metricValue: string;
   points: string[];
 }
 
 const SCREENS: ShowcaseScreen[] = [
   {
     id: "home",
-    tab: "1. Accueil Super-App",
+    label: "Accueil Super-App",
     title: "Action directe dès l'ouverture",
     description:
-      "Inspirée des meilleures super-apps, la page d'accueil Delix affiche vos services actifs par zone (Moto Taxi, Restaurants, Supermarchés, Colis, Pharmacie, Boutique) avec accès en 1 geste.",
+      "La page d'accueil Delix affiche les services actifs de votre zone à Bamako avec un accès en un geste aux courses Moto Taxi et aux commerces.",
     image: "/images/screens/home.png",
-    metricLabel: "Services intégrés",
-    metricValue: "6 modules",
     points: [
       "Champ « Où allez-vous ? » toujours accessible",
-      "Filtrage automatique selon votre zone à Bamako",
-      "Mode clair & mode sombre natifs",
+      "Filtrage automatique selon votre zone",
+      "Mode clair et mode sombre natifs",
     ],
   },
   {
     id: "trajets",
-    tab: "2. Suivi & Trajets",
-    title: "Suivi temps réel des courses et livraisons",
+    label: "Suivi & Trajets",
+    title: "Suivi en temps réel des courses et livraisons",
     description:
-      "Visualisez vos courses Moto Taxi et vos livraisons en cours, consultez l'itinéraire sur la carte et gardez le contact direct avec votre livreur.",
+      "Visualisez vos courses Moto Taxi et vos livraisons en cours, consultez l'itinéraire et gardez le contact direct avec votre livreur.",
     image: "/images/screens/trajets.png",
-    metricLabel: "Synchronisation",
-    metricValue: "Temps réel",
     points: [
       "Statut détaillé : acceptée, en préparation, en route",
-      "Historique complet de vos courses et factures",
+      "Historique complet de vos courses et reçus",
       "Notifications push instantanées",
     ],
   },
   {
     id: "documents",
-    tab: "3. Sécurité & Vérification",
+    label: "Sécurité & Contrôle",
     title: "Des partenaires et livreurs vérifiés",
     description:
-      "Chaque conducteur Moto Taxi et chaque livreur Delix passe par un contrôle d'identité et de documents avant d'activer son compte sur la plateforme.",
+      "Chaque conducteur Moto Taxi et chaque livreur Delix passe par un contrôle d'identité et de documents avant d'activer son compte.",
     image: "/images/screens/documents.png",
-    metricLabel: "Contrôle qualité",
-    metricValue: "100% vérifié",
     points: [
-      "Pièces d'identité & permis contrôlés",
+      "Pièces d'identité et permis contrôlés",
       "Suivi de conformité sur Delix Livreur",
       "Notation transparente après chaque course",
     ],
   },
   {
     id: "profile",
-    tab: "4. Profil & Adresses",
+    label: "Profil & Adresses",
     title: "Vos adresses et préférences enregistrées",
     description:
-      "Enregistrez votre domicile, votre bureau et vos points de repère favoris à Bamako pour commander en quelques secondes sans ressaisir vos coordonnées.",
+      "Enregistrez votre domicile, votre bureau et vos repères favoris à Bamako pour commander sans ressaisir vos coordonnées.",
     image: "/images/screens/profile.png",
-    metricLabel: "Langues & Accessibilité",
-    metricValue: "FR • iOS & Android",
     points: [
       "Carnet d'adresses maison, travail, favoris",
-      "Portefeuille Delix & codes promo",
+      "Portefeuille Delix et codes promo",
       "Accès invité pour explorer avant inscription",
     ],
   },
@@ -83,116 +73,90 @@ export function InteractiveShowcaseSection() {
   const current = SCREENS.find((s) => s.id === activeId) ?? SCREENS[0];
 
   return (
-    <section className="py-20 lg:py-28 bg-[#10172A] border-y border-[#2B3759]/60 relative overflow-hidden">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[620px] bg-[#0F6BE9]/10 rounded-full blur-[140px] pointer-events-none" />
+    <section className="py-24 lg:py-32 bg-[#0B1224] border-y border-white/10">
+      <div className="section-container">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Left: Editorial Selector List */}
+          <div className="lg:col-span-6 space-y-8">
+            <div className="space-y-4">
+              <h2 className="font-heading text-3xl sm:text-5xl font-bold text-white leading-[1.08] text-balance">
+                Conçue pour l&apos;action en un geste.
+              </h2>
+              <p className="text-slate-300 text-base sm:text-lg max-w-[55ch] leading-relaxed">
+                Explorez les écrans réels de l&apos;application Flutter Delix,
+                pensée pour la rapidité sur iOS et Android au Mali.
+              </p>
+            </div>
 
-      <div className="section-container relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0F6BE9]/15 border border-[#0F6BE9]/30 text-[#7BB3FF] text-xs font-bold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-[#FF8C24]" />
-            <span>Expérience Interactive</span>
+            <div className="divide-y divide-white/10 border-y border-white/10">
+              {SCREENS.map((screen) => {
+                const isActive = screen.id === activeId;
+                return (
+                  <button
+                    key={screen.id}
+                    type="button"
+                    onClick={() => setActiveId(screen.id)}
+                    className="w-full py-5 text-left transition-colors group flex items-start justify-between gap-4"
+                  >
+                    <div className="space-y-2 pr-4">
+                      <div className="flex items-center gap-3">
+                        <span
+                          className={`w-2 h-2 rounded-full transition-colors ${
+                            isActive ? "bg-[#FF7A00]" : "bg-slate-600 group-hover:bg-slate-400"
+                          }`}
+                        />
+                        <span
+                          className={`font-heading text-lg font-bold transition-colors ${
+                            isActive ? "text-white" : "text-slate-400 group-hover:text-slate-200"
+                          }`}
+                        >
+                          {screen.label}
+                        </span>
+                      </div>
+
+                      {isActive && (
+                        <div className="pl-5 space-y-3 pt-1">
+                          <p className="text-sm text-slate-300 leading-relaxed">
+                            {screen.description}
+                          </p>
+                          <ul className="space-y-1.5">
+                            {screen.points.map((pt) => (
+                              <li
+                                key={pt}
+                                className="flex items-center gap-2 text-xs text-slate-200"
+                              >
+                                <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
+                                <span>{pt}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
-            Explorez l&apos;application{" "}
-            <span className="text-[#FF8C24]">dans le détail</span>
-          </h2>
-          <p className="text-[#A9B7D0] text-base sm:text-lg">
-            Découvrez les véritables écrans de l&apos;application Flutter Delix,
-            conçue pour la rapidité et la simplicité d&apos;utilisation au Mali.
-          </p>
-        </div>
 
-        {/* Tabs */}
-        <div className="flex flex-wrap justify-center gap-2.5 mb-12">
-          {SCREENS.map((screen) => {
-            const isActive = screen.id === activeId;
-            return (
-              <button
-                key={screen.id}
-                type="button"
-                onClick={() => setActiveId(screen.id)}
-                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                  isActive
-                    ? "bg-[#0F6BE9] text-white shadow-lg shadow-blue-600/30"
-                    : "bg-[#1A233B] text-slate-300 border border-[#2B3759] hover:text-white hover:border-[#0F6BE9]/50"
-                }`}
-              >
-                {screen.tab}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Content */}
-        <div className="grid lg:grid-cols-12 gap-10 items-center max-w-5xl mx-auto">
-          {/* Phone Display */}
-          <div className="lg:col-span-5 flex justify-center">
-            <div className="w-[280px] sm:w-[300px] rounded-[2.2rem] bg-[#061538] border-2 border-[#2B3759] p-3 shadow-2xl">
-              <div className="rounded-[1.6rem] overflow-hidden bg-[#0B1121] aspect-[9/19] relative">
+          {/* Right: Phone Theatre */}
+          <div className="lg:col-span-6 flex justify-center">
+            <div className="w-[290px] sm:w-[320px] rounded-[2.5rem] bg-[#04102B] border border-white/15 p-3 shadow-[0_32px_80px_-16px_rgba(0,0,0,0.85)]">
+              <div className="rounded-[1.9rem] overflow-hidden bg-[#080E1C] aspect-[9/19] relative">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={current.id}
                     src={current.image}
                     alt={current.title}
-                    initial={{ opacity: 0, scale: 0.97 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.97 }}
+                    initial={{ opacity: 0, filter: "blur(6px)" }}
+                    animate={{ opacity: 1, filter: "blur(0px)" }}
+                    exit={{ opacity: 0, filter: "blur(6px)" }}
                     transition={{ duration: 0.25 }}
                     className="w-full h-full object-cover object-top"
                   />
                 </AnimatePresence>
               </div>
             </div>
-          </div>
-
-          {/* Explanation Card */}
-          <div className="lg:col-span-7">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.id}
-                initial={{ opacity: 0, x: 16 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -16 }}
-                transition={{ duration: 0.25 }}
-                className="glass-panel rounded-3xl p-6 sm:p-8 space-y-6"
-              >
-                <div className="flex items-center justify-between gap-4 flex-wrap">
-                  <div className="inline-flex items-center gap-2 text-xs font-bold text-[#38BDF8] uppercase tracking-wider">
-                    <Smartphone className="w-4 h-4" />
-                    <span>Capture réelle Delix</span>
-                  </div>
-                  <div className="px-3.5 py-1.5 rounded-xl bg-[#0B1121] border border-[#2B3759] text-right">
-                    <span className="block text-[10px] text-slate-400 uppercase">
-                      {current.metricLabel}
-                    </span>
-                    <span className="text-sm font-bold text-[#34D399]">
-                      {current.metricValue}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="space-y-3">
-                  <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white">
-                    {current.title}
-                  </h3>
-                  <p className="text-[#A9B7D0] leading-relaxed">
-                    {current.description}
-                  </p>
-                </div>
-
-                <ul className="space-y-3 pt-2">
-                  {current.points.map((pt) => (
-                    <li
-                      key={pt}
-                      className="flex items-start gap-3 text-sm text-slate-200"
-                    >
-                      <CheckCircle2 className="w-5 h-5 text-[#FF8C24] shrink-0 mt-0.5" />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            </AnimatePresence>
           </div>
         </div>
       </div>

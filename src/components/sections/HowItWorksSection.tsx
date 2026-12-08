@@ -1,90 +1,57 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { Compass, Calculator, Radio, Wallet } from "lucide-react";
 
 const STEPS = [
   {
-    num: "01",
     icon: Compass,
-    title: "Choisissez votre service",
+    title: "Choisissez le service",
     description:
-      "Moto Taxi, Restaurant, Super Marché, Colis, Pharmacie ou Boutique : sélectionnez directement ce dont vous avez besoin depuis l'accueil.",
-    color: "text-[#38BDF8]",
-    bg: "bg-[#0F6BE9]/15 border-[#0F6BE9]/30",
+      "Moto Taxi, Restaurant, Super Marché, Colis, Pharmacie ou Boutique directement depuis l'accueil.",
+    accent: "text-[#38BDF8]",
   },
   {
-    num: "02",
     icon: Calculator,
-    title: "Prix clair avant validation",
+    title: "Prix garanti en FCFA",
     description:
-      "Consultez le tarif garanti en FCFA, le délai estimé et les frais de livraison avant de confirmer votre commande ou votre trajet.",
-    color: "text-[#FF8C24]",
-    bg: "bg-[#FF7A00]/15 border-[#FF7A00]/30",
+      "Consultez le tarif exact, le délai estimé et les frais de livraison avant toute validation.",
+    accent: "text-[#FF7A00]",
   },
   {
-    num: "03",
     icon: Radio,
     title: "Suivez en temps réel",
     description:
-      "Suivez la préparation de votre commande ou l'approche de votre conducteur/livreur sur la carte avec notifications instantanées.",
-    color: "text-[#34D399]",
-    bg: "bg-[#059669]/15 border-[#059669]/30",
+      "Suivez la préparation de votre commande ou l'approche du conducteur en direct sur la carte.",
+    accent: "text-[#10B981]",
   },
   {
-    num: "04",
     icon: Wallet,
     title: "Payez simplement",
     description:
-      "Réglez en espèces à la livraison ou via votre portefeuille Delix. Recevez votre reçu et notez la prestation.",
-    color: "text-[#7BB3FF]",
-    bg: "bg-[#084BAD]/25 border-[#0F6BE9]/30",
+      "Réglez en espèces à la livraison ou via votre portefeuille Delix avec reçu instantané.",
+    accent: "text-white",
   },
 ];
 
 export function HowItWorksSection() {
   return (
-    <section className="py-20 lg:py-28 bg-[#0B1121]">
+    <section className="py-24 bg-[#080E1C]">
       <div className="section-container">
-        <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#FF8C24]">
-            Simple & Immédiat
-          </span>
-          <h2 className="font-heading text-3xl sm:text-4xl font-bold text-white">
-            Comment fonctionne <span className="text-[#0F6BE9]">Delix</span> ?
-          </h2>
-          <p className="text-[#A9B7D0] text-sm sm:text-base">
-            En 1 à 2 gestes depuis votre smartphone, votre besoin est pris en charge.
-          </p>
-        </div>
+        <h2 className="font-heading text-3xl sm:text-4xl font-bold text-white max-w-xl mb-14 text-balance">
+          De la demande à la livraison, sans friction.
+        </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {STEPS.map((step, idx) => {
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 border-t border-white/10 pt-10">
+          {STEPS.map((step) => {
             const Icon = step.icon;
             return (
-              <motion.div
-                key={step.num}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.35, delay: idx * 0.07 }}
-                className="rounded-3xl bg-[#131B30] border border-[#2B3759] p-6 space-y-4 relative overflow-hidden"
-              >
-                <span className="absolute top-4 right-5 font-heading text-4xl font-black text-white/5 select-none">
-                  {step.num}
-                </span>
-                <div
-                  className={`w-12 h-12 rounded-2xl border flex items-center justify-center ${step.bg}`}
-                >
-                  <Icon className={`w-6 h-6 ${step.color}`} />
-                </div>
+              <div key={step.title} className="space-y-4">
+                <Icon className={`w-6 h-6 ${step.accent}`} />
                 <h3 className="font-heading text-lg font-bold text-white">
                   {step.title}
                 </h3>
-                <p className="text-sm text-[#A9B7D0] leading-relaxed">
+                <p className="text-sm text-slate-300 leading-relaxed">
                   {step.description}
                 </p>
-              </motion.div>
+              </div>
             );
           })}
         </div>

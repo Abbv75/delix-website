@@ -1,19 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0B1121;
+  --background: #080E1C;
   --foreground: #F8FAFC;
-  --canopy-top: #061538;
-  --canopy-bottom: #0A2459;
-  --card: #1A233B;
-  --surface: #131B30;
-  --surface-alt: #10172A;
-  --border-subtle: #2B3759;
+  --canopy-top: #04102B;
+  --canopy-bottom: #081D4A;
+  --surface: #0F172A;
+  --surface-elevated: #162038;
+  --border-hairline: rgba(148, 163, 184, 0.14);
   --delix-blue: #0F6BE9;
   --delix-royal: #084BAD;
   --delix-orange: #FF7A00;
-  --delix-orange-light: #FF8C24;
-  --delix-emerald: #34D399;
+  --delix-emerald: #10B981;
   --font-sans: "Plus Jakarta Sans", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-heading: "Space Grotesk", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -28,10 +26,42 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Browser surfaces */
+::selection {
+  background-color: #FF7A00;
+  color: #080E1C;
+}
+
+:focus-visible {
+  outline: 2px solid #FF7A00;
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080E1C;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0F6BE9;
 }
 
 .font-heading {
   font-family: var(--font-heading);
+  letter-spacing: -0.03em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 .section-container {
@@ -39,33 +69,20 @@ body {
   max-width: 1280px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .section-container {
-    padding-left: 2rem;
-    padding-right: 2rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
   }
 }
 
-.glass-panel {
-  background: linear-gradient(145deg, rgba(26, 35, 59, 0.85), rgba(19, 27, 48, 0.72));
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(56, 189, 248, 0.14);
-}
-
-.glass-panel-orange {
-  background: linear-gradient(145deg, rgba(26, 35, 59, 0.88), rgba(19, 27, 48, 0.78));
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 122, 0, 0.25);
-}
-
 .delix-canopy-bg {
-  background: radial-gradient(circle at 20% 0%, rgba(15, 107, 233, 0.28), transparent 45%),
-              radial-gradient(circle at 85% 15%, rgba(255, 122, 0, 0.16), transparent 40%),
-              linear-gradient(180deg, #061538 0%, #0A2459 38%, #0B1121 100%);
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(15, 107, 233, 0.24), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 88% 10%, rgba(255, 122, 0, 0.14), transparent 65%),
+    linear-gradient(180deg, #04102B 0%, #081D4A 38%, #080E1C 100%);
 }
