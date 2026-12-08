@@ -124,14 +124,14 @@ export const DELIX_MODULES: DelixModule[] = [
 ];
 
 export const BAMAKO_ZONES = [
-  { id: "aci2000", name: "ACI 2000 (Place CAN)", zone: "Rive Gauche" },
-  { id: "badalabougou", name: "Badalabougou (Colline)", zone: "Rive Droite" },
-  { id: "hamdallaye", name: "Hamdallaye ACI", zone: "Rive Gauche" },
-  { id: "hippodrome", name: "Hippodrome (Rue Princesse)", zone: "Rive Gauche" },
-  { id: "marche", name: "Grand Marché / Centre-ville", zone: "Rive Gauche" },
-  { id: "kalaban", name: "Kalaban Coura", zone: "Rive Droite" },
-  { id: "yirimadio", name: "Yirimadio (Stade 26 Mars)", zone: "Rive Droite" },
-  { id: "aeroport", name: "Aéroport Modibo Keïta (Sénou)", zone: "Périphérie Sud" },
+  { id: "aci2000", name: "ACI 2000 (Place CAN)", zone: "Rive Gauche", lat: 12.6345, lng: -8.0275 },
+  { id: "badalabougou", name: "Badalabougou (Colline)", zone: "Rive Droite", lat: 12.6175, lng: -7.9920 },
+  { id: "hamdallaye", name: "Hamdallaye ACI", zone: "Rive Gauche", lat: 12.6425, lng: -8.0155 },
+  { id: "hippodrome", name: "Hippodrome (Rue Princesse)", zone: "Rive Gauche", lat: 12.6560, lng: -7.9810 },
+  { id: "marche", name: "Grand Marché / Centre-ville", zone: "Rive Gauche", lat: 12.6392, lng: -7.9965 },
+  { id: "kalaban", name: "Kalaban Coura", zone: "Rive Droite", lat: 12.5960, lng: -8.0080 },
+  { id: "yirimadio", name: "Yirimadio (Stade 26 Mars)", zone: "Rive Droite", lat: 12.6010, lng: -7.9260 },
+  { id: "aeroport", name: "Aéroport Modibo Keïta (Sénou)", zone: "Périphérie Sud", lat: 12.5335, lng: -7.9499 },
 ];
 
 export function estimateDelixPrice(

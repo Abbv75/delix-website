@@ -16,6 +16,7 @@ import {
   estimateDelixPrice,
 } from "@/lib/delix-data";
 import { DotGrid } from "@/components/reactbits/DotGrid";
+import { BamakoRouteMap } from "@/components/BamakoRouteMap";
 
 type SimTab = "moto" | "parcel" | "delivery";
 
@@ -195,6 +196,17 @@ export default function ServicesPage() {
               )}
             </div>
           )}
+
+          {/* Live Bamako Route Map */}
+          <div className="mb-6">
+            <BamakoRouteMap
+              pickupId={pickup}
+              dropoffId={dropoff}
+              serviceType={tab}
+              distanceKm={result.distanceKm}
+              duration={result.duration}
+            />
+          </div>
 
           {/* Result Banner */}
           <div className="rounded-2xl bg-[#F4F8FF] border border-[#D0DFF5] p-5 flex flex-wrap items-center justify-between gap-4">

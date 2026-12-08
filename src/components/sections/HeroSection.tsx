@@ -15,6 +15,7 @@ import { SplitText, RotatingText } from "@/components/reactbits/SplitText";
 import { Magnet } from "@/components/reactbits/MagnetButton";
 import { MarqueeRow } from "@/components/reactbits/MarqueeRow";
 import { DotGrid } from "@/components/reactbits/DotGrid";
+import { BamakoRouteMap } from "@/components/BamakoRouteMap";
 
 export function HeroSection() {
   const [quickMode, setQuickMode] = useState<"moto" | "parcel">("moto");
@@ -155,6 +156,17 @@ export function HeroSection() {
                     ))}
                   </select>
                 </div>
+              </div>
+
+              <div className="mb-4">
+                <BamakoRouteMap
+                  pickupId={pickup}
+                  dropoffId={dropoff}
+                  serviceType={quickMode}
+                  distanceKm={estimation.distanceKm}
+                  duration={estimation.duration}
+                  compact
+                />
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4">
