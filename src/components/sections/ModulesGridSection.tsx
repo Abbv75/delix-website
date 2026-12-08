@@ -7,6 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 import { DELIX_MODULES } from "@/lib/delix-data";
 import { SpotlightCard } from "@/components/reactbits/SpotlightCard";
 import { WindowParallax } from "@/components/reactbits/WindowParallax";
+import { DotGrid } from "@/components/reactbits/DotGrid";
 
 export function ModulesGridSection() {
   const motoTaxi = DELIX_MODULES[0];
@@ -26,8 +27,9 @@ export function ModulesGridSection() {
   const colBY = useTransform(scrollYProgress, [0, 1], [40, -14]);
 
   return (
-    <section ref={sectionRef} className="py-24 lg:py-32 bg-white">
-      <div className="section-container">
+    <section ref={sectionRef} className="relative py-24 lg:py-32 bg-white overflow-hidden">
+      <DotGrid baseColor="rgba(8, 75, 173, 0.08)" gap={34} />
+      <div className="section-container relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <h2 className="font-heading text-3xl sm:text-5xl font-extrabold text-[#071A3C] max-w-2xl leading-[1.06] text-balance">
             Six services essentiels en Bento Grid.

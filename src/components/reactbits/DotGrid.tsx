@@ -23,11 +23,11 @@ interface Dot {
 
 export function DotGrid({
   dotSize = 2.2,
-  gap = 28,
-  baseColor = "rgba(8, 75, 173, 0.16)",
-  activeColor = "rgba(15, 107, 233, 0.55)",
+  gap = 30,
+  baseColor = "rgba(8, 75, 173, 0.14)",
+  activeColor = "rgba(15, 107, 233, 0.52)",
   accentColor = "rgba(255, 107, 0, 0.65)",
-  proximity = 150,
+  proximity = 155,
   className = "",
 }: DotGridProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -44,6 +44,7 @@ export function DotGrid({
 
     let dots: Dot[] = [];
     let animId = 0;
+    let isVisible = true;
     const mouse = { x: -9999, y: -9999 };
 
     const initDots = () => {
@@ -74,6 +75,7 @@ export function DotGrid({
     };
 
     const handleMouseMove = (e: MouseEvent) => {
+      if (!isVisible) return;
       const rect = canvas.getBoundingClientRect();
       mouse.x = e.clientX - rect.left;
       mouse.y = e.clientY - rect.top;
@@ -85,6 +87,11 @@ export function DotGrid({
     };
 
     const render = () => {
+      if (!isVisible) {
+        animId = 0;
+        return;
+      }
+
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
       ctx.clearRect(0, 0, width, height);
@@ -101,7 +108,6 @@ export function DotGrid({
           d.vy += (dy / dist) * force * 0.14;
         }
 
-        // Spring back to origin
         d.vx += (d.originX - d.x) * 0.08;
         d.vy += (d.originY - d.y) * 0.08;
         d.vx *= 0.82;
@@ -110,7 +116,6 @@ export function DotGrid({
         d.x += d.vx;
         d.y += d.vy;
 
-        // Color & size modulation near cursor
         let fill = baseColor;
         let radius = dotSize;
 
@@ -133,8 +138,19 @@ export function DotGrid({
       }
     };
 
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && !animId && !prefersReducedMotion) {
+          animId = requestAnimationFrame(render);
+        }
+      },
+      { rootMargin: "120px" }
+    );
+
     initDots();
     render();
+    observer.observe(canvas);
 
     window.addEventListener("resize", initDots);
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
@@ -142,6 +158,7 @@ export function DotGrid({
 
     return () => {
       cancelAnimationFrame(animId);
+      observer.disconnect();
       window.removeEventListener("resize", initDots);
       window.removeEventListener("mousemove", handleMouseMove);
       document.removeEventListener("mouseleave", handleMouseLeave);

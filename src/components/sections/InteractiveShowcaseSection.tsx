@@ -3,6 +3,7 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
+import { DotGrid } from "@/components/reactbits/DotGrid";
 
 interface ShowcaseScreen {
   id: string;
@@ -82,9 +83,10 @@ export function InteractiveShowcaseSection() {
   return (
     <section
       ref={sectionRef}
-      className="py-24 lg:py-32 bg-[#E8F0FE]/60 border-y border-[#D0DFF5] overflow-hidden"
+      className="relative py-24 lg:py-32 bg-[#E8F0FE]/60 border-y border-[#D0DFF5] overflow-hidden"
     >
-      <div className="section-container">
+      <DotGrid baseColor="rgba(8, 75, 173, 0.13)" gap={30} />
+      <div className="section-container relative z-10">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left: Editorial Selector List */}
           <div className="lg:col-span-6 space-y-8">

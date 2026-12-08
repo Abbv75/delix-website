@@ -11,6 +11,7 @@ import {
   Smartphone,
 } from "lucide-react";
 import { COMPANY_INFO } from "@/lib/delix-data";
+import { DotGrid } from "@/components/reactbits/DotGrid";
 
 export default function PartenairesPage() {
   const [role, setRole] = useState<"livreur" | "commercant">("livreur");
@@ -35,8 +36,9 @@ export default function PartenairesPage() {
   };
 
   return (
-    <div className="pt-28 pb-24 delix-light-canopy min-h-screen">
-      <div className="section-container space-y-16">
+    <div className="relative pt-28 pb-24 delix-light-canopy min-h-screen overflow-hidden">
+      <DotGrid baseColor="rgba(8, 75, 173, 0.12)" gap={32} />
+      <div className="section-container relative z-10 space-y-16">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <h1 className="font-heading text-4xl sm:text-5xl font-extrabold text-[#071A3C] tracking-tight text-balance">

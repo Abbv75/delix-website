@@ -1,9 +1,11 @@
 import { COMPANY_INFO } from "@/lib/delix-data";
+import { DotGrid } from "@/components/reactbits/DotGrid";
 
 export default function PolitiquesPage() {
   return (
-    <div className="pt-28 pb-24 delix-light-canopy min-h-screen">
-      <div className="section-container max-w-4xl space-y-10">
+    <div className="relative pt-28 pb-24 delix-light-canopy min-h-screen overflow-hidden">
+      <DotGrid baseColor="rgba(8, 75, 173, 0.10)" gap={34} />
+      <div className="section-container relative z-10 max-w-4xl space-y-10">
         <div className="space-y-3">
           <h1 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#071A3C]">
             Mentions Légales, Confidentialité & CGU

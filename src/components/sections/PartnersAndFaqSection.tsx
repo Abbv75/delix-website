@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Bike, Store, ArrowUpRight, ChevronDown } from "lucide-react";
 import { SpotlightCard } from "@/components/reactbits/SpotlightCard";
 import { Magnet } from "@/components/reactbits/MagnetButton";
+import { DotGrid } from "@/components/reactbits/DotGrid";
 
 const FAQS = [
   {
@@ -46,8 +47,9 @@ export function PartnersAndFaqSection() {
   return (
     <>
       {/* Partners Split */}
-      <section className="py-20 bg-[#F4F8FF] border-t border-[#D0DFF5]">
-        <div className="section-container">
+      <section className="relative py-20 bg-[#F4F8FF] border-t border-[#D0DFF5] overflow-hidden">
+        <DotGrid baseColor="rgba(8, 75, 173, 0.11)" gap={32} />
+        <div className="section-container relative z-10">
           <div className="grid md:grid-cols-2 gap-6">
             <SpotlightCard
               spotlightColor="rgba(255, 107, 0, 0.08)"
@@ -105,8 +107,9 @@ export function PartnersAndFaqSection() {
       </section>
 
       {/* FAQ */}
-      <section className="py-24 bg-white">
-        <div className="section-container max-w-3xl">
+      <section className="relative py-24 bg-white overflow-hidden">
+        <DotGrid baseColor="rgba(8, 75, 173, 0.07)" gap={36} />
+        <div className="section-container max-w-3xl relative z-10">
           <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#071A3C] mb-10">
             Questions fréquentes
           </h2>

@@ -9,6 +9,7 @@ import {
   Layers,
   Bike,
 } from "lucide-react";
+import { DotGrid } from "@/components/reactbits/DotGrid";
 
 const TECH_PILLARS = [
   {
@@ -84,8 +85,9 @@ const CAPABILITIES = [
 
 export default function FeaturesPage() {
   return (
-    <div className="pt-28 pb-24 delix-light-canopy min-h-screen">
-      <div className="section-container space-y-20">
+    <div className="relative pt-28 pb-24 delix-light-canopy min-h-screen overflow-hidden">
+      <DotGrid baseColor="rgba(8, 75, 173, 0.12)" gap={32} />
+      <div className="section-container relative z-10 space-y-20">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <h1 className="font-heading text-4xl sm:text-5xl font-extrabold text-[#071A3C] tracking-tight text-balance">

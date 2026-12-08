@@ -2,11 +2,13 @@
 
 import { Compass, Calculator, Radio, Wallet } from "lucide-react";
 import { SpotlightCard } from "@/components/reactbits/SpotlightCard";
+import { DotGrid } from "@/components/reactbits/DotGrid";
 
 export function HowItWorksSection() {
   return (
-    <section className="py-24 bg-white">
-      <div className="section-container">
+    <section className="relative py-24 bg-white overflow-hidden">
+      <DotGrid baseColor="rgba(8, 75, 173, 0.08)" gap={34} />
+      <div className="section-container relative z-10">
         <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#071A3C] max-w-xl mb-12 text-balance">
           De la demande à la livraison, sans friction.
         </h2>
