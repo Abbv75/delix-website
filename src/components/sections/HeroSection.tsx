@@ -11,6 +11,9 @@ import {
   Package,
 } from "lucide-react";
 import { BAMAKO_ZONES, DELIX_MODULES, estimateDelixPrice } from "@/lib/delix-data";
+import { SplitText, RotatingText } from "@/components/reactbits/SplitText";
+import { Magnet } from "@/components/reactbits/MagnetButton";
+import { MarqueeRow } from "@/components/reactbits/MarqueeRow";
 
 export function HeroSection() {
   const [quickMode, setQuickMode] = useState<"moto" | "parcel">("moto");
@@ -23,7 +26,6 @@ export function HeroSection() {
     offset: ["start start", "end start"],
   });
 
-  // Multi-layer scroll parallax
   const routeY = useTransform(scrollYProgress, [0, 1], [0, 110]);
   const textY = useTransform(scrollYProgress, [0, 1], [0, 45]);
   const phoneY = useTransform(scrollYProgress, [0, 1], [0, -70]);
@@ -34,7 +36,7 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[92vh] flex items-center pt-28 pb-16 lg:pt-32 lg:pb-24 delix-light-canopy overflow-hidden border-b border-[#D0DFF5]"
+      className="relative min-h-[94vh] flex flex-col justify-between pt-28 delix-light-canopy overflow-hidden"
     >
       {/* Parallax route vectors */}
       <motion.svg
@@ -57,25 +59,32 @@ export function HeroSection() {
         />
       </motion.svg>
 
-      <div className="section-container relative z-10">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+      <div className="section-container relative z-10 flex-1 flex items-center pb-14 lg:pb-16">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center w-full">
           {/* Left Column */}
           <motion.div
             style={{ y: textY }}
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7 space-y-8 will-change-transform"
           >
             <div className="space-y-5">
-              <h1 className="font-heading text-4xl sm:text-6xl lg:text-[4.35rem] font-extrabold text-[#071A3C] leading-[1.02] text-balance">
-                Mobilité et livraison unifiées{" "}
-                <span className="text-[#FF6B00]">à Bamako.</span>
+              <h1 className="font-heading text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold text-[#071A3C] leading-[1.03] text-balance">
+                <SplitText text="Bamako bouge avec" />{" "}
+                <span className="block sm:inline text-[#FF6B00]">
+                  <RotatingText
+                    words={[
+                      "Moto Taxi.",
+                      "Restaurants.",
+                      "Supermarchés.",
+                      "Coursier Colis.",
+                      "Pharmacies.",
+                      "Boutiques.",
+                    ]}
+                  />
+                </span>
               </h1>
               <p className="text-base sm:text-lg text-[#35507D] max-w-[58ch] leading-relaxed font-medium">
-                Moto Taxi, restaurants, supermarchés, coursier colis, pharmacies et
-                boutiques locales. Delix réunit vos déplacements et vos commandes
-                dans une seule super-app, au juste prix en FCFA.
+                Delix réunit vos déplacements et vos livraisons à Bamako dans une
+                seule super-app claire, rapide et au juste prix en FCFA.
               </p>
             </div>
 
@@ -169,13 +178,15 @@ export function HeroSection() {
                     <span className="text-sm font-bold text-[#FF6B00]">FCFA</span>
                   </p>
                 </div>
-                <Link
-                  href="/services#simulateur"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#FF6B00] hover:bg-[#E65F00] active:translate-y-px text-white text-sm font-bold transition-all shadow-[0_6px_18px_-4px_rgba(255,107,0,0.45)]"
-                >
-                  <span>Tous les tarifs</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                <Magnet>
+                  <Link
+                    href="/services#simulateur"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#FF6B00] hover:bg-[#E65F00] active:translate-y-px text-white text-sm font-bold transition-all shadow-[0_6px_18px_-4px_rgba(255,107,0,0.45)]"
+                  >
+                    <span>Tous les tarifs</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </Magnet>
               </div>
             </div>
           </motion.div>
@@ -187,7 +198,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="w-full max-w-[330px] mx-auto will-change-transform"
+              className="w-full max-w-[325px] mx-auto will-change-transform"
             >
               <div className="rounded-[2.4rem] bg-[#071A3C] border-4 border-white p-2 shadow-[0_36px_80px_-20px_rgba(8,75,173,0.35)]">
                 <div className="rounded-[1.9rem] overflow-hidden bg-white aspect-[9/19]">
@@ -225,6 +236,12 @@ export function HeroSection() {
           </div>
         </div>
       </div>
+
+      {/* Marquee Ticker of Bamako Zones */}
+      <MarqueeRow
+        items={BAMAKO_ZONES.map((z) => z.name)}
+        speedSeconds={32}
+      />
     </section>
   );
 }

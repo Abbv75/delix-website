@@ -5,6 +5,8 @@ import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { toast } from "sonner";
 import { Bike, Store, ArrowUpRight, ChevronDown } from "lucide-react";
+import { SpotlightCard } from "@/components/reactbits/SpotlightCard";
+import { Magnet } from "@/components/reactbits/MagnetButton";
 
 const FAQS = [
   {
@@ -47,7 +49,10 @@ export function PartnersAndFaqSection() {
       <section className="py-20 bg-[#F4F8FF] border-t border-[#D0DFF5]">
         <div className="section-container">
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="rounded-2xl bg-white border border-[#D0DFF5] p-8 sm:p-10 flex flex-col justify-between space-y-8 shadow-[0_12px_36px_-14px_rgba(8,75,173,0.1)]">
+            <SpotlightCard
+              spotlightColor="rgba(255, 107, 0, 0.08)"
+              className="rounded-2xl bg-white border border-[#D0DFF5] p-8 sm:p-10 flex flex-col justify-between space-y-8 shadow-[0_12px_36px_-14px_rgba(8,75,173,0.1)]"
+            >
               <div className="space-y-4">
                 <Bike className="w-7 h-7 text-[#FF6B00]" />
                 <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#071A3C]">
@@ -59,16 +64,21 @@ export function PartnersAndFaqSection() {
                   courses Moto Taxi, livraisons repas, colis et courses.
                 </p>
               </div>
-              <Link
-                href="/partenaires#livreur"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#FF6B00] hover:bg-[#E65F00] text-white text-sm font-bold self-start transition-colors shadow-[0_6px_18px_-4px_rgba(255,107,0,0.45)]"
-              >
-                <span>Rejoindre la flotte</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-            </div>
+              <Magnet>
+                <Link
+                  href="/partenaires#livreur"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#FF6B00] hover:bg-[#E65F00] text-white text-sm font-bold transition-colors shadow-[0_6px_18px_-4px_rgba(255,107,0,0.45)]"
+                >
+                  <span>Rejoindre la flotte</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </Magnet>
+            </SpotlightCard>
 
-            <div className="rounded-2xl bg-white border border-[#D0DFF5] p-8 sm:p-10 flex flex-col justify-between space-y-8 shadow-[0_12px_36px_-14px_rgba(8,75,173,0.1)]">
+            <SpotlightCard
+              spotlightColor="rgba(8, 75, 173, 0.08)"
+              className="rounded-2xl bg-white border border-[#D0DFF5] p-8 sm:p-10 flex flex-col justify-between space-y-8 shadow-[0_12px_36px_-14px_rgba(8,75,173,0.1)]"
+            >
               <div className="space-y-4">
                 <Store className="w-7 h-7 text-[#084BAD]" />
                 <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#071A3C]">
@@ -80,14 +90,16 @@ export function PartnersAndFaqSection() {
                   vérifiés.
                 </p>
               </div>
-              <Link
-                href="/partenaires#commercant"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#084BAD] hover:bg-[#0F6BE9] text-white text-sm font-bold self-start transition-colors"
-              >
-                <span>Ouvrir votre boutique</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-            </div>
+              <Magnet>
+                <Link
+                  href="/partenaires#commercant"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#084BAD] hover:bg-[#0F6BE9] text-white text-sm font-bold transition-colors"
+                >
+                  <span>Ouvrir votre boutique</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </Magnet>
+            </SpotlightCard>
           </div>
         </div>
       </section>
@@ -130,7 +142,7 @@ export function PartnersAndFaqSection() {
         </div>
       </section>
 
-      {/* Download CTA - Deep Royal Blue Anchor */}
+      {/* Download CTA */}
       <section ref={ctaRef} id="telecharger" className="py-20 bg-white">
         <div className="section-container">
           <motion.div
