@@ -15,7 +15,7 @@ import { SplitText, RotatingText } from "@/components/reactbits/SplitText";
 import { Magnet } from "@/components/reactbits/MagnetButton";
 import { MarqueeRow } from "@/components/reactbits/MarqueeRow";
 import { DotGrid } from "@/components/reactbits/DotGrid";
-import { BamakoRouteMap } from "@/components/BamakoRouteMap";
+import { LeafletBamakoMap } from "@/components/LeafletBamakoMap";
 
 export function HeroSection() {
   const [quickMode, setQuickMode] = useState<"moto" | "parcel">("moto");
@@ -159,12 +159,12 @@ export function HeroSection() {
               </div>
 
               <div className="mb-4">
-                <BamakoRouteMap
+                <LeafletBamakoMap
                   pickupId={pickup}
                   dropoffId={dropoff}
                   serviceType={quickMode}
-                  distanceKm={estimation.distanceKm}
-                  duration={estimation.duration}
+                  fallbackDistance={estimation.distanceKm}
+                  fallbackDuration={estimation.duration}
                   compact
                 />
               </div>
