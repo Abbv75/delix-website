@@ -58,7 +58,7 @@ export function LeafletBamakoMap({
         });
 
         L.tileLayer(
-          "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+          "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
           {
             maxZoom: 19,
           }
@@ -78,7 +78,7 @@ export function LeafletBamakoMap({
       const pickupIcon = L.divIcon({
         className: "",
         html: `<div style="display:flex;align-items:center;gap:6px;transform:translate(-8px,-8px);">
-          <span style="width:16px;height:16px;border-radius:9999px;background:#084BAD;border:3px solid #fff;box-shadow:0 2px 8px rgba(8,75,173,0.45);display:block;"></span>
+          <span style="width:16px;height:16px;flex-shrink:0;border-radius:9999px;background:#084BAD;border:3px solid #fff;box-shadow:0 2px 8px rgba(8,75,173,0.45);display:block;"></span>
           <span style="background:#084BAD;color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,0.2);">${pickup.name.split(" (")[0]}</span>
         </div>`,
       });
@@ -86,7 +86,7 @@ export function LeafletBamakoMap({
       const dropoffIcon = L.divIcon({
         className: "",
         html: `<div style="display:flex;align-items:center;gap:6px;transform:translate(-8px,-8px);">
-          <span style="width:16px;height:16px;border-radius:9999px;background:#FF6B00;border:3px solid #fff;box-shadow:0 2px 8px rgba(255,107,0,0.5);display:block;"></span>
+          <span style="width:16px;height:16px;flex-shrink:0;border-radius:9999px;background:#FF6B00;border:3px solid #fff;box-shadow:0 2px 8px rgba(255,107,0,0.5);display:block;"></span>
           <span style="background:#FF6B00;color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,0.2);">${dropoff.name.split(" (")[0]}</span>
         </div>`,
       });
